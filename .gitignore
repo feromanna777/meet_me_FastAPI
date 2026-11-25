@@ -1,0 +1,7 @@
+.env
+app.db
+__pycache__/
+.venv/
+test_bcrypt.py
+test1.py
+.idea

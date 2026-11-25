@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Афиша с картой</title>
+    <script src="https://api-maps.yandex.ru/2.1/?apikey={{ maps_key }}&lang=ru_RU"></script>
+    <link rel="stylesheet" href="{{ url_for('static',  path='/css/index.css') }}">
+
+</head>
+<body>
+    <!-- Панель фильтров по датам -->
+    <div class="filters">
+        <div class="filters-title">📅 Когда:</div>
+        <button class="filter-btn active" id="btn-all" onclick="applyFilter('all')">Все будущие</button>
+        <button class="filter-btn" id="btn-today" onclick="applyFilter('today')">Сегодня</button>
+        <button class="filter-btn" id="btn-week" onclick="applyFilter('week')">На неделе</button>
+        <button class="filter-btn" id="btn-month" onclick="applyFilter('month')">В этом месяце</button>
+        <div class="custom-date-row">
+            <input type="date" id="custom-date">
+            <button class="filter-btn" onclick="applyCustomDate()">Выбрать дату</button>
+        </div>
+    </div>
+
+
+<div class="header">
+    <h1>🎉 Афиша событий</h1>
+    <div class="auth-buttons">
+
+        {% if not user %}
+        <a href="/login" class="btn btn-login">Войти</a>
+        <a href="/register" class="btn btn-register">Регистрация</a>
+        {% else %}
+        <span class="greeting">Привет, {{ user.username }}!</span>
+        <a href="/profile" class="btn btn-profile">Профиль</a>
+
+        {% if user.username == 'admin' %}
+        <a href="/admin" class="btn btn-info">🔐 Админ-панель</a>
+        {% endif %}
+
+        <a href="/logout" class="btn btn-logout">Выйти</a>
+        {% endif %}
+
+        <button onclick="openInfoModal()" class="btn btn-info">❓ Инструкция</button>
+        <button onclick="handleAddClick()" class="btn btn-add">+ Добавить</button>
+
+    </div>
+</div>
+
+
+
+<div class="legend">
+    <div class="legend-item">
+        <div class="legend-marker blue"></div>
+        <span>💬 Для общения</span>
+    </div>
+    <div class="legend-item">
+        <div class="legend-marker red"></div>
+        <span>❤️ Для отношений</span>
+    </div>
+</div>
+
+<div id="map"></div>
+
+<!-- Модальное окно с инструкцией -->
+<div class="modal-overlay" id="infoModal">
+    <div class="modal-window">
+        <h2>📖 О проекте «Афиша событий»</h2>
+
+        <p>Это интерактивная карта событий вашего города. Здесь люди находят компанию для встреч и общения!</p>
+
+        <h3>Как пользоваться:</h3>
+        <ul>
+            <li>💬 <strong>Синие метки</strong> — события для общения и дружеских встреч.</li>
+            <li>❤️ <strong>Красные метки</strong> — события для знакомств и отношений.</li>
+            <li>👆 <strong>Кликни по метке</strong> — откроется карточка с датой, адресом и описанием.</li>
+            <li>✍️ <strong>«+ Добавить»</strong> — создай своё событие (нужен вход в систему).</li>
+            <li>🗑 <strong>Своё событие</strong> можно удалить кнопкой в его карточке.</li>
+            <li>👤 <strong>В профиле</strong> можно указать Telegram и VK, чтобы с тобой могли связаться.</li>
+        </ul>
+
+        <p>Приятных знакомств! 🎉</p>
+
+        <button onclick="closeInfoModal()" class="btn btn-info">Понятно!</button>
+    </div>
+</div>
+
+  <script src="{{ url_for('static', path='/js/index.js') }}"></script>
+
+</body>
+</html>

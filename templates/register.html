@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация | Афиша</title>
+<link rel="stylesheet" href="{{ url_for('static',  path='/css/register.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Регистрация</h1>
+
+        <!-- Блок для отображения ошибок -->
+        <div class="error-message" id="errorMsg"></div>
+
+        <form id="registerForm">
+            <!-- ИЗМЕНЕНО: Теперь это поле для логина (username), а не email -->
+            <div class="form-group">
+                <label for="username" autocomplete="username">Логин *</label>
+                <input type="text" id="username" name="username" required placeholder="Придумайте логин (например: anna_m)">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Пароль *</label>
+                <input type="password"  autocomplete="current-password" id="password" name="password" required placeholder="Минимум 6 символов">
+            </div>
+
+            <button type="submit" class="btn">Зарегистрироваться</button>
+        </form>
+
+        <a href="/login" class="link">Уже есть аккаунт? Войти</a>
+    </div>
+
+<script src="{{ url_for('static', path='/js/register.js') }}"></script>
+</body>
+</html>
