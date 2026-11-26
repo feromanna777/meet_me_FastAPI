@@ -35,6 +35,11 @@ async def geocode_address(address: str) -> tuple[float, float]:
         async with httpx.AsyncClient(timeout=10.0) as client:
             response = await client.get(url, params=params, headers=headers)
 
+            # === ОТЛАДКА ===
+            print(f"🔍 Статус ответа: {response.status_code}")
+            print(f"🔍 Текст ответа: {response.text[:300]}")
+            # ===============
+
             if response.status_code != 200:
                 print(f"⚠️ Ошибка API Яндекса: {response.status_code} - {response.text[:150]}")
                 raise HTTPException(status_code=400, detail=f"Не удалось найти адрес: {address}")
