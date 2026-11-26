@@ -10,13 +10,17 @@ YANDEX_VALIDATE_KEY = os.getenv("YANDEX_VALIDATE_KEY")
 YANDEX_MAPS_KEY = os.getenv("YANDEX_MAPS_KEY")
 
 
-# === ГЕОКОДИНГ: Преобразование адреса в координаты ===
+
 
 async def geocode_address(address: str) -> tuple[float, float]:
     """
     Преобразует адрес в координаты через Яндекс.Геокодер.
     С добавлением заголовка Referer для обхода строгой проверки API-ключа.
     """
+    # === ОТЛАДКА ===
+    print(f"🔍 Адрес для геокодинга: '{address}'")
+    # ===============
+
     API_KEY = YANDEX_GEOCODER_KEY
     url = "https://geocode-maps.yandex.ru/1.x/"
 
